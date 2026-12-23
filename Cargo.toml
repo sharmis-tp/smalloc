@@ -1,12 +1,33 @@
 [package]
 name = "smalloc"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.79"
 license = "MIT"
 description = "A small memory allocator for Solana programs"
-version = "0.1.2"
-edition = "2021"
-repository = "https://github.com/oxfeeefeee/smalloc"
+repository = "https://github.com/sharmis-tp/smalloc"
+readme = "README.md"
+categories = ["memory-management", "no-std"]
+keywords = ["allocator", "solana", "no_std"]
 
+[dev-dependencies]
+proptest = "1"
 
-[features]
-default = []
-dynamic_start = []
+[lints.rust]
+missing_docs = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "warn"
+missing_safety_doc = "warn"
+
+# The property tests check every page after every operation.
+[profile.test]
+opt-level = 2
+
+[lib]
+bench = false
+
+[[bench]]
+name = "allocators"
+harness = false
