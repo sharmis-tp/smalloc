@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org).
 
+## [0.2.1] - 2026-12-24
+
+### Changed
+
+- The package is now published as `smalloc-solana`. The library is still
+  imported as `smalloc`, and the code is the same as in 0.2.0.
+
 ## [0.2.0] - 2026-12-23
 
 The internals were rewritten. **Users of 0.1.x should upgrade.**

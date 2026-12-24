@@ -15,7 +15,7 @@ Use it if your program runs out of heap. If it doesn't, the default is faster.
 
 ```toml
 [dependencies]
-smalloc = { git = "https://github.com/sharmis-tp/smalloc" }
+smalloc-solana = "0.2"
 
 [features]
 default = ["custom-heap"]   # stops the SDK installing its own allocator
@@ -51,11 +51,14 @@ together. See [architecture](docs/architecture.md).
 
 ## Upgrading from 0.1
 
-**Upgrade if you use 0.1.x: it has memory-safety bugs.** Very large requests
+**Upgrade if you use 0.1.x: it has memory-safety bugs.** Versions from 0.2 are
+published as [`smalloc-solana`](https://crates.io/crates/smalloc-solana). The
+old `smalloc` crate stays at 0.1.2, because I no longer have access to the
+account that owns it (`oxfeeefeee`, my former name). Very large requests
 could return a tiny block, requests larger than the heap could return an
 address outside it, and alignment was ignored. See the [changelog](CHANGELOG.md).
 
-The `Smalloc` type is unchanged. The `dynamic_start` feature is gone; use
+Replace the dependency; `use smalloc::Smalloc` and the type are unchanged. The `dynamic_start` feature is gone; use
 `Heap` to run the allocator in host tests.
 
 ## Testing

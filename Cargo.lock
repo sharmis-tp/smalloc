@@ -336,8 +336,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "smalloc"
-version = "0.2.0"
+name = "smalloc-solana"
+version = "0.2.1"
 dependencies = [
  "proptest",
 ]
